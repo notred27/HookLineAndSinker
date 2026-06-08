@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://golvjebg4y4t"]
+
+[ext_resource type="PackedScene" uid="uid://bpeaeg5gj7d6e" path="res://player/current.glb" id="1_wbkvw"]
+
+[node name="current" instance=ExtResource("1_wbkvw")]
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/0/position = Vector3(-0.0390748, 1.00571, -1.28806e-09)
+bones/0/rotation = Quaternion(-0.00287766, -0.004682, 0.0755413, 0.997128)
+bones/2/rotation = Quaternion(-0.0062999, 0.000444436, -0.239238, 0.97094)
+bones/3/rotation = Quaternion(0.670042, -0.0602555, 0.0561145, 0.737743)
+bones/4/rotation = Quaternion(0.00919839, 0.0631118, 0.04599, 0.996904)
+bones/5/rotation = Quaternion(0.314059, 0.0938973, -0.598934, 0.730635)
+bones/6/rotation = Quaternion(0.000117296, -0.203229, -0.402332, 0.892652)
+bones/7/rotation = Quaternion(-0.675079, 0.0744709, 0.0242642, 0.733576)
+bones/8/rotation = Quaternion(0.0429934, 0.0741465, 0.111577, 0.990053)
+bones/9/rotation = Quaternion(-0.410047, -0.404966, -0.532298, 0.620099)
+bones/10/rotation = Quaternion(-0.164544, 0.412662, -0.421004, 0.790817)
+bones/11/position = Vector3(-0.0390748, 1.00571, 2.46913e-07)
+bones/11/rotation = Quaternion(0.015502, 0.55407, 0.826583, 0.0976011)
+bones/12/rotation = Quaternion(-0.507057, 0.220061, -0.0291364, 0.832837)
+bones/13/rotation = Quaternion(-0.0285596, -0.0123739, -0.30792, 0.950903)
+bones/14/rotation = Quaternion(0.0385599, -0.0414139, 0.11102, 0.992206)
+bones/15/position = Vector3(-0.0390748, 1.00571, 5.96046e-08)
+bones/15/rotation = Quaternion(0.774346, -0.279987, 0.227445, -0.51987)
+bones/16/rotation = Quaternion(-0.406158, -0.476892, -0.380462, 0.680337)
+bones/17/rotation = Quaternion(-0.0395275, 0.000805137, 0.348628, 0.936427)
+bones/18/rotation = Quaternion(0.0782905, -0.0338851, -0.117818, 0.989364)

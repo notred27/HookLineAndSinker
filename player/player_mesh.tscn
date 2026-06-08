@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmwar7b0l70rh"]
+
+[ext_resource type="PackedScene" uid="uid://bpeaeg5gj7d6e" path="res://player/current.glb" id="1_vlpqg"]
+
+[node name="current" instance=ExtResource("1_vlpqg")]
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/0/position = Vector3(0, 0.166569, 0)
+bones/0/rotation = Quaternion(-2.98023e-08, 1.19209e-07, -1.08228e-17, 1)
+bones/2/rotation = Quaternion(-0.00434771, -1.41501e-14, 1.03657e-09, 0.999991)
+bones/3/rotation = Quaternion(0.670042, -0.0602555, 0.0561145, 0.737743)
+bones/4/rotation = Quaternion(0.585637, -0.0958459, 0.056059, 0.802932)
+bones/5/rotation = Quaternion(0.190934, 0.0165707, -0.193277, 0.962244)
+bones/6/rotation = Quaternion(0.0411324, 0.0117017, -0.0237447, 0.998803)
+bones/7/rotation = Quaternion(-0.675079, 0.0744709, 0.0242641, 0.733576)
+bones/8/rotation = Quaternion(-0.57016, 0.0361598, 0.0701092, 0.817738)
+bones/9/rotation = Quaternion(-0.29676, -0.167077, -0.11648, 0.93298)
+bones/10/rotation = Quaternion(0.0487544, -0.000634223, 0.0129923, 0.998726)
+bones/11/position = Vector3(0, 0.166569, 6.18143e-09)
+bones/11/rotation = Quaternion(1.71866e-07, 0.469961, 0.882687, 9.15047e-08)
+bones/12/rotation = Quaternion(-0.456333, 0.108491, -0.0593604, 0.881173)
+bones/13/rotation = Quaternion(-0.0152307, -1.83036e-10, 6.13686e-09, 0.999884)
+bones/14/rotation = Quaternion(0.0020669, 3.24288e-07, 0.518744, 0.854927)
+bones/15/position = Vector3(0, 0.166569, 0)
+bones/15/rotation = Quaternion(0.878247, -4.44133e-17, -4.44133e-17, -0.478208)
+bones/16/rotation = Quaternion(-0.467621, -0.11218, 0.0621928, 0.874573)
+bones/17/rotation = Quaternion(-0.00633489, 7.88729e-13, 1.61221e-09, 0.99998)
+bones/18/rotation = Quaternion(-0.000671048, 2.24884e-08, -0.524327, 0.851517)
+
+[node name="RightHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2"]
+transform = Transform3D(0.967544, 0.21987, 0.124562, 0.212175, -0.974564, 0.072157, 0.137259, -0.0433861, -0.989584, -0.0879626, -0.0144248, 0.53025)
+bone_name = "Bone.006"
+bone_idx = 6

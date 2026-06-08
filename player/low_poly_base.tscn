@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://cyer70wkuikl0"]
+
+[ext_resource type="PackedScene" path="res://player/lowPoly_base.glb" id="1_uucgh"]
+
+[node name="lowPoly_base" instance=ExtResource("1_uucgh")]
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/0/position = Vector3(0, -0.010108, 0)
+bones/0/rotation = Quaternion(0.00251468, -0.000602782, -0.00776064, 0.999967)
+bones/3/rotation = Quaternion(0.670042, -0.0602555, 0.0561145, 0.737743)
+bones/4/rotation = Quaternion(0.617371, 0.199417, -0.127884, 0.750154)
+bones/5/rotation = Quaternion(0.207588, 0.0564308, -0.386778, 0.89673)
+bones/6/rotation = Quaternion(0.0411324, 0.0117017, -0.0237447, 0.998803)
+bones/7/rotation = Quaternion(-0.675079, 0.0744709, 0.0242642, 0.733576)
+bones/8/rotation = Quaternion(-0.490424, 0.281243, 0.21322, 0.796821)
+bones/9/rotation = Quaternion(-0.336348, -0.182446, -0.239027, 0.89244)
+bones/10/rotation = Quaternion(0.00479195, 0.00313261, -0.0631467, 0.997988)
+bones/11/position = Vector3(0, -0.010108, 7.45057e-09)
+bones/12/rotation = Quaternion(-0.426765, 0.0150376, -0.225369, 0.875702)
+bones/13/rotation = Quaternion(0.0357716, -0.00151702, -0.200166, 0.979108)
+bones/14/rotation = Quaternion(-0.0500801, 0.029977, 0.70511, 0.706692)
+bones/15/position = Vector3(0, -0.010108, 7.45058e-09)
+bones/15/rotation = Quaternion(0.878247, -4.44133e-17, -4.44133e-17, -0.478208)
+bones/16/rotation = Quaternion(-0.476591, -0.280288, -0.25936, 0.791853)
+bones/17/rotation = Quaternion(0.0419993, 0.00162635, 0.183291, 0.98216)
+bones/18/rotation = Quaternion(-0.00406779, -0.00212681, -0.537251, 0.84341)
+
+[node name="AnimationPlayer" parent="." index="1"]
+speed_scale = 3.0

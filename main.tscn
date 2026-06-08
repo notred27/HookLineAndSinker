@@ -1,0 +1,144 @@
+[gd_scene load_steps=18 format=3 uid="uid://c3bpcx24eq5cn"]
+
+[ext_resource type="PackedScene" uid="uid://d3hssvmklxe1a" path="res://player/player.tscn" id="1_ig7tw"]
+[ext_resource type="Material" uid="uid://br6wgdb0vfpqx" path="res://default_mat.tres" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dc3klqe0xi5jf" path="res://shipping_container.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://d305fu815yvu" path="res://Enemy/enemy.tscn" id="4_1bvp3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_top_color = Color(0.983589, 0.572611, 0.381186, 1)
+sky_horizon_color = Color(0.207053, 0.212887, 0.222098, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+ambient_light_color = Color(0.167706, 0.672622, 0.672851, 1)
+ambient_light_energy = 4.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+size = Vector3(466.185, 1, 412.427)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ig7tw"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ig7tw"]
+data = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="PrismMesh" id="PrismMesh_ig7tw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+size = Vector3(6.14954, 1, 6.18018)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0xm2m"]
+radius = 0.222168
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_h2yge"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ig7tw")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.2918, 0)
+omni_range = 64.5122
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.458015, 2.116, 0)
+walk_speed = 8.0
+run_speed = 15.0
+acceleration = 22.0
+deceleration = 28.0
+fall_gravity = 35.0
+jump_gravity = 14.0
+jump_height = 400.0
+slide_speed_boost = 12.0
+
+[node name="Enemy" parent="." instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.63657, 1, -4.00638)
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.81184, 0.457566, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D2"]
+mesh = SubResource("BoxMesh_ig7tw")
+skeleton = NodePath("../../root/@EditorNode@21301/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/Node3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2"]
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.346, -0.5, -1.308)
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(232.901, 0, 0, 0, 1, 0, 0, 0, 207.361, 0, 0, 0)
+mesh = SubResource("PlaneMesh_ig7tw")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0148954, -0.00734186, -0.0444498)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3"]
+transform = Transform3D(15.4149, 0, 0, 0, 4.41616, 0, 0, 0, 4.92417, -15.7467, 2.19168, 0)
+shape = SubResource("ConcavePolygonShape3D_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3"]
+transform = Transform3D(15.4149, 0, 0, 0, 4.41616, 0, 0, 0, 4.92417, -15.7467, 2.19168, 0)
+material_override = ExtResource("2_0xm2m")
+mesh = SubResource("PrismMesh_ig7tw")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6773, 7.74815, 8.18646)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0385132, 0, 2.4165)
+shape = SubResource("BoxShape3D_h2yge")
+debug_color = Color(0.910793, 0.153201, 0.627379, 0.42)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D4"]
+transform = Transform3D(6.11062, 0, 0, 0, 1, 0, 0, 0, 6.23507, 0, 0, 2.47692)
+material_override = ExtResource("2_0xm2m")
+mesh = SubResource("BoxMesh_1bvp3")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.00076799, 1, 0, -1, -0.00076799, -9.8156, 7.74815, -6.11225)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.108747, 1.7031, -4.04618)
+shape = SubResource("CylinderShape3D_0xm2m")
+debug_color = Color(0.910793, 0.153201, 0.627379, 0.42)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D6"]
+transform = Transform3D(0.448815, 0, 0, 0, 1.001, 8.73115e-11, 0, -2.32831e-10, 0.484932, -0.102977, 1.7055, -4.03338)
+material_override = ExtResource("2_0xm2m")
+mesh = SubResource("CylinderMesh_h2yge")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.2125, 8.55222, 8.18646)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0385132, 0, 2.4165)
+shape = SubResource("BoxShape3D_h2yge")
+debug_color = Color(0.910793, 0.153201, 0.627379, 0.42)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D5"]
+transform = Transform3D(6.11062, 0, 0, 0, 1, 0, 0, 0, 6.23507, 0, 0, 2.47692)
+mesh = SubResource("BoxMesh_1bvp3")
+surface_material_override/0 = ExtResource("2_0xm2m")
+
+[node name="ShippingContainer" parent="." instance=ExtResource("3_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.13077, 0.759552, 7.03827)
+
+[node name="ShippingContainer2" parent="." instance=ExtResource("3_h2yge")]
+transform = Transform3D(-0.140106, 0, -0.990137, 0, 1, 0, 0.990137, 0, -0.140106, 5.40908, 7.36549, 7.79874)

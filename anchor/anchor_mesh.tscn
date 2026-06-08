@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://1ho13pv2et0n"]
+
+[ext_resource type="PackedScene" uid="uid://j1gel0gkk5wm" path="res://anchor/anchor.fbx" id="1_mfhyc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8sqp6"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.162066, 0.162066, 0.162066, 1)
+
+[node name="anchor" instance=ExtResource("1_mfhyc")]
+
+[node name="Cube" parent="." index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_8sqp6")

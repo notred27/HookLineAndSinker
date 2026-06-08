@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnpnogrur7ccf"]
+
+[ext_resource type="PackedScene" uid="uid://1ho13pv2et0n" path="res://anchor/anchor_mesh.tscn" id="1_u7qyb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u7qyb"]
+radius = 1.17429
+
+[node name="AttackAnchor" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="anchor" parent="." instance=ExtResource("1_u7qyb")]
+transform = Transform3D(0.566305, -0.412098, -0.713774, -0.824195, -0.283153, -0.490435, 5.16191e-08, 0.866025, -0.5, 0.304058, 0, -0.723448)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.566176, 0, -1.11138)
+shape = SubResource("SphereShape3D_u7qyb")

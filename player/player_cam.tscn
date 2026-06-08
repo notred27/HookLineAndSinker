@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://df1raahnwm2p3"]
+
+[ext_resource type="Script" uid="uid://dm7m5c48v6lep" path="res://player/camera/camera_spring_arm.gd" id="1_6dd1m"]
+[ext_resource type="Script" uid="uid://cyoytkdl4blbo" path="res://player/camera/camera_follow.gd" id="2_mtyot"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
+radius = 0.3
+
+[node name="CameraPivot" type="Node3D"]
+script = ExtResource("1_6dd1m")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00696385, 0)
+shape = SubResource("SphereShape3D_i3pqv")
+spring_length = 3.0
+
+[node name="SpringPosition" type="Node3D" parent="SpringArm3D"]
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("spring_arm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0658637, 0)
+script = ExtResource("2_mtyot")
+spring_arm = NodePath("../SpringArm3D/SpringPosition")
+lerp_power = 4.0

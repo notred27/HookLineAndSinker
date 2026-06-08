@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://d305fu815yvu"]
+
+[ext_resource type="Script" uid="uid://bcdom1c7ckqnp" path="res://Enemy/enemy.gd" id="1_2pb1h"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xjnqo"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2pb1h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pb1h"]
+
+[node name="Enemy" type="Area3D"]
+collision_layer = 16
+collision_mask = 9
+script = ExtResource("1_2pb1h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_xjnqo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_2pb1h")
+surface_material_override/0 = SubResource("StandardMaterial3D_2pb1h")
