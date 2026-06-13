@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://drh04moupc3hr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lquwl"]
+size = Vector3(5.43634, 6.5777, 0.389786)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tungh"]
+transparency = 1
+albedo_color = Color(0.603922, 0.603922, 0.603922, 0.494118)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7mycd"]
+material = SubResource("StandardMaterial3D_tungh")
+size = Vector2(5.445, 6.59)
+
+[node name="Fence" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030304, -0.0127869, -0.0963821)
+shape = SubResource("BoxShape3D_lquwl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_7mycd")

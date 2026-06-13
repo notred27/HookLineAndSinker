@@ -1,13 +1,13 @@
-[gd_scene load_steps=22 format=3 uid="uid://d3hssvmklxe1a"]
+[gd_scene load_steps=21 format=3 uid="uid://d3hssvmklxe1a"]
 
 [ext_resource type="Script" uid="uid://20t3dlylo5h5" path="res://player/player.gd" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://dpqpvp68g1huq" path="res://anchor/anchor.tscn" id="2_dw050"]
+[ext_resource type="Script" uid="uid://df4rnue7l2yms" path="res://player/timer_label.gd" id="3_e7oew"]
 [ext_resource type="Script" uid="uid://ba8fmw5bfhsn5" path="res://player/states/walk_state.gd" id="4_hqtel"]
 [ext_resource type="Script" uid="uid://b4bd3amn6has0" path="res://player/states/idle_state.gd" id="4_sweqy"]
 [ext_resource type="Script" uid="uid://c0c0nr3gcl4j2" path="res://player/states/air_state.gd" id="6_2hs0m"]
 [ext_resource type="Script" uid="uid://c6sigdmiwdufd" path="res://player/states/slide_state.gd" id="7_1jxqw"]
 [ext_resource type="Script" uid="uid://csj8lgjlhdunk" path="res://player/states/run_state.gd" id="7_8t03j"]
-[ext_resource type="PackedScene" uid="uid://bpeaeg5gj7d6e" path="res://player/current.glb" id="9_b26j0"]
 [ext_resource type="Script" uid="uid://htom4ns1q342" path="res://player/states/jump_state.gd" id="10_2ieo8"]
 [ext_resource type="Script" uid="uid://bho46teocdcvt" path="res://player/states/dive_state.gd" id="11_ebec5"]
 [ext_resource type="Script" uid="uid://k5kcm0teego6" path="res://player/states/ledge_hang_state.gd" id="12_yllr7"]
@@ -18,7 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://df5o3g6h25etl" path="res://anchor/spin_attack_anchor.tscn" id="16_c35mf"]
 [ext_resource type="PackedScene" uid="uid://chw5w5bqi4w3" path="res://anchor/fall_attack_anchor.tscn" id="18_65viv"]
 [ext_resource type="PackedScene" uid="uid://bmwar7b0l70rh" path="res://player/player_mesh.tscn" id="18_e7oew"]
-[ext_resource type="PackedScene" uid="uid://df1raahnwm2p3" path="res://player/player_cam.tscn" id="19_c35mf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7dm0k"]
 radius = 0.331308
@@ -28,8 +27,6 @@ radius = 0.331308
 [node name="CharacterBody3D" type="CharacterBody3D" groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_onrkg")
-slide_duration = 1.4
-slide_speed_boost = 8.0
 anchor_scene = ExtResource("2_dw050")
 
 [node name="UI" type="CanvasLayer" parent="."]
@@ -66,7 +63,7 @@ offset_right = 1135.0
 offset_bottom = 621.0
 color = Color(0.823529, 0.258824, 0.12549, 1)
 
-[node name="Label" type="Label" parent="UI"]
+[node name="ControlDebug" type="Label" parent="UI"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -85,6 +82,19 @@ Sprint: Shift
 Fast Fall: CTRL while falling
 Adjust Anchor Rope Length: Mouse Scroll UP/DOWN"
 vertical_alignment = 2
+
+[node name="TimerLabel" type="Label" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1016.0
+offset_top = 11.0
+offset_right = -28.0
+offset_bottom = -614.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 2
+script = ExtResource("3_e7oew")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00534821, 0.0481342, 0)
@@ -128,10 +138,6 @@ anchor_scene = ExtResource("16_c35mf")
 script = ExtResource("15_32hag")
 anchor_scene = ExtResource("18_65viv")
 
-[node name="MeshOld" parent="." instance=ExtResource("9_b26j0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0320892, -0.915412, 0)
-visible = false
-
 [node name="Mesh" parent="." instance=ExtResource("18_e7oew")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.923332, 0)
 
@@ -142,6 +148,3 @@ shape = SubResource("SphereShape3D_yllr7")
 [node name="HeadCast" type="ShapeCast3D" parent="Mesh"]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.0254276, 2.17461, 0.536093)
 shape = SubResource("SphereShape3D_yllr7")
-
-[node name="CameraPivot" parent="." instance=ExtResource("19_c35mf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3251, 0)

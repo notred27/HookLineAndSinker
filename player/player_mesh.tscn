@@ -28,6 +28,6 @@ bones/17/rotation = Quaternion(-0.00633489, 7.88729e-13, 1.61221e-09, 0.99998)
 bones/18/rotation = Quaternion(-0.000671048, 2.24884e-08, -0.524327, 0.851517)
 
 [node name="RightHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2"]
-transform = Transform3D(0.967544, 0.21987, 0.124562, 0.212175, -0.974564, 0.072157, 0.137259, -0.0433861, -0.989584, -0.0879626, -0.0144248, 0.53025)
+transform = Transform3D(0.967544, 0.219869, 0.124562, 0.212175, -0.974564, 0.0721567, 0.137259, -0.0433858, -0.989585, -0.0879628, -0.0144243, 0.53025)
 bone_name = "Bone.006"
 bone_idx = 6

@@ -1,18 +1,30 @@
-[gd_scene load_steps=4 format=3 uid="uid://df1raahnwm2p3"]
+[gd_scene load_steps=6 format=3 uid="uid://df1raahnwm2p3"]
 
 [ext_resource type="Script" uid="uid://dm7m5c48v6lep" path="res://player/camera/camera_spring_arm.gd" id="1_6dd1m"]
 [ext_resource type="Script" uid="uid://cyoytkdl4blbo" path="res://player/camera/camera_follow.gd" id="2_mtyot"]
+[ext_resource type="Shader" uid="uid://to8c0g1byic" path="res://player/camera/dither.gdshader" id="3_mtyot"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
 radius = 0.3
 
-[node name="CameraPivot" type="Node3D"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mtyot"]
+shader = ExtResource("3_mtyot")
+shader_parameter/pixel_resolution = Vector2(320, 180)
+shader_parameter/dither_strength = 0.02
+shader_parameter/pixel_size = 2.0
+
+[node name="CameraPivot" type="Node3D" groups=["camera_rig"]]
 script = ExtResource("1_6dd1m")
+min_vertical_angle = -1.39626
+max_vertical_angle = 0.698132
+y_follow_speed = 2.0
+y_offset = 1.0
 
 [node name="SpringArm3D" type="SpringArm3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00696385, 0)
 shape = SubResource("SphereShape3D_i3pqv")
-spring_length = 3.0
+spring_length = 4.0
+margin = 0.1
 
 [node name="SpringPosition" type="Node3D" parent="SpringArm3D"]
 
@@ -21,3 +33,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0658637, 0)
 script = ExtResource("2_mtyot")
 spring_arm = NodePath("../SpringArm3D/SpringPosition")
 lerp_power = 4.0
+
+[node name="DitherDownsampleShader" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_mtyot")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1

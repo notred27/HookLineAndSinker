@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1gak5set1050"]
+
+[ext_resource type="PackedScene" uid="uid://bnetphg6n4d7u" path="res://LevelOption.tscn" id="1_sf6f5"]
+
+[node name="LevelSelect" type="Node3D"]
+
+[node name="LevelOption" parent="." instance=ExtResource("1_sf6f5")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 29.0
+offset_right = -1002.0
+offset_bottom = -515.0
+
+[node name="LevelOption2" parent="." instance=ExtResource("1_sf6f5")]
+offset_left = 177.0
+offset_top = 29.0
+offset_right = 177.0
+offset_bottom = 29.0

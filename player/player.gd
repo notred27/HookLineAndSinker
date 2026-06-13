@@ -1,10 +1,12 @@
 extends CharacterBody3D
 
+@onready var camera_rig = get_tree().get_first_node_in_group("camera_rig")
 @onready var states = $States
-@onready var camera_pivot = $CameraPivot
 @onready var visual: Node3D = $Mesh
-
-
+@onready var state_label: Label = $UI/StateLabel
+@onready var vel_label: Label = $UI/VelocityLabel
+@onready var chest_cast = $Mesh/ShapeCastLedge
+@onready var head_cast = $Mesh/HeadCast
 
 @export var turn_speed := 12.0
 @export var walk_speed := 5.5
@@ -41,8 +43,7 @@ var slide_timer := 0.0
 @export var slide_speed_boost := 4.0
 
 
-@onready var state_label: Label = $UI/StateLabel
-@onready var vel_label: Label = $UI/VelocityLabel
+
 
 # ANCHOR
 @export var anchor_scene: PackedScene
@@ -55,40 +56,53 @@ var min_rope_length := 1.0
 
 
 # Hanging
-@onready var chest_cast = $Mesh/ShapeCastLedge
-@onready var head_cast = $Mesh/HeadCast
+
 
 var ledge_position := Vector3.ZERO
 var ledge_normal := Vector3.ZERO
 
 
+@export var coyote_time := 0.15
+var coyote_timer := 0.0
+
+@export var jump_buffer := 0.15
+var jump_buffer_timer := 0.0
+
 
 var current_state: PlayerState
 
 func _ready():
-	change_state("WalkState")
+	change_state("IdleState")
 
 	
 
 func _physics_process(delta):
-	
+	# Force check for ledges
 	chest_cast.force_shapecast_update()
 	head_cast.force_shapecast_update()
 	
+	# Jump buffer for coyote time
+	if is_on_floor():
+		coyote_timer = coyote_time
+
+	else:
+		if coyote_timer >= 0.0:
+			coyote_timer -= delta
+			
+		if jump_buffer_timer >= 0.0:
+			jump_buffer_timer -= delta
+
 	
-	
-	apply_gravity(delta)
 	current_state.physics_update(delta)
 	rotate_visual(delta)
-	
 	apply_rope_physics(delta)
+	apply_gravity(delta)
 	move_and_slide()
 	
-	if Input.is_action_just_pressed("attack"):
-		current_state.attack()
-		
+
+#	UI Updates	
 	if vel_label:
-		vel_label.text = str(move_dir)
+		vel_label.text = str(velocity.length())
 
 	if Input.is_action_just_pressed("increase_rope_length"):
 		if rope_length < max_rope_length:
@@ -173,7 +187,7 @@ func fire_anchor():
 
 	anchor.global_position = global_position + Vector3.UP
 
-	var forward = -camera_pivot.global_basis.z
+	var forward = -camera_rig.global_basis.z
 
 	var inherited = velocity
 
@@ -185,8 +199,7 @@ func fire_anchor():
 
 
 
-
-func apply_rope_physics(delta):
+func apply_rope_physics(_delta):
 
 	if anchor == null:
 		return
@@ -194,31 +207,35 @@ func apply_rope_physics(delta):
 	var to_anchor = global_position - anchor.global_position
 	var distance = to_anchor.length()
 
-	if distance == 0:
+	if distance <= 0.001:
 		return
 
 	var dir = to_anchor / distance
 
-	# -------------------------
-	# SLACK ROPE = NO EFFECT
-	# -------------------------
+	# slack rope
 	if distance <= rope_length:
 		return
 
 	# -------------------------
-	# TENSION ONLY
+	# CORRECT POSITION
 	# -------------------------
 	var excess = distance - rope_length
-
-	# positional correction (prevents stretching beyond limit)
 	global_position -= dir * excess
 
-	# only remove outward velocity (not full swing kill)
-	var outward_speed = velocity.dot(dir)
-	if outward_speed > 0:
-		velocity -= dir * outward_speed
-		
-		
+	# -------------------------
+	# VELOCITY DECOMPOSITION
+	# -------------------------
+	var radial_velocity = dir * velocity.dot(dir)
+	var tangential_velocity = velocity - radial_velocity
+
+	# remove only outward velocity
+	if velocity.dot(dir) > 0:
+		velocity = tangential_velocity
+
+	# optional: add a little swing energy
+	velocity += tangential_velocity.normalized() * excess * 5.0
+	
+	
 		
 func can_grab_ledge():
 
@@ -240,3 +257,10 @@ func can_grab_ledge():
 		return true
 
 	return false
+
+
+
+func get_move_basis() -> Basis:
+	return Basis(Vector3.UP, camera_rig.global_rotation.y)
+	
+	

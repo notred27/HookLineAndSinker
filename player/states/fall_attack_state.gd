@@ -16,7 +16,7 @@ func enter():
 
 
 
-func physics_update(delta):
+func physics_update(_delta):
 	if player.is_on_floor():
 		player.change_state("WalkState")
 

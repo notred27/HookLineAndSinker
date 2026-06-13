@@ -2,6 +2,8 @@ extends PlayerState
 
 
 func enter():
+	player.jump_count = 0
+	
 	if $"../../Mesh/AnimationPlayer":
 		$"../../Mesh/AnimationPlayer".speed_scale = 3.0
 		$"../../Mesh/AnimationPlayer".play("Walk")
@@ -22,9 +24,9 @@ func physics_update(delta):
 		player.change_state("IdleState")
 		return
 
+	var basis = player.get_move_basis()
 	var dir = Vector3(input_dir.x, 0, input_dir.y)
-	var cam_yaw = player.camera_pivot.global_rotation.y
-	dir = dir.rotated(Vector3.UP, cam_yaw).normalized()
+	dir = basis * dir
 
 	# Update movement vec for mesh rotation
 	player.move_dir = dir
@@ -35,6 +37,16 @@ func physics_update(delta):
 
 
 func _check_transitions() -> void:
+	# Jump buffer
+	if player.jump_buffer_timer > 0.0:
+		player.jump_buffer_timer = 0.0
+		player.change_state("JumpState")
+		
+		
+	if not player.is_on_floor():
+		player.change_state("AirState")
+		return
+	
 	# Jump
 	if Input.is_action_just_pressed("sprint") and player.is_on_floor():
 		player.change_state("RunState")

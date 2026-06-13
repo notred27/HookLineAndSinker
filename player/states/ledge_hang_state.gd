@@ -8,7 +8,7 @@ func enter():
 		$"../../Mesh/AnimationPlayer".play("Hang")
 
 
-func physics_update(delta):
+func physics_update(_delta):
 
 	var offset = player.ledge_normal * 0.01
 	offset.y -= 0.5

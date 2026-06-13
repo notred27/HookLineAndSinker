@@ -28,7 +28,7 @@ func enter():
 
 
 
-func physics_update(delta):
+func physics_update(_delta):
 	if Input.is_action_just_released("attack"):
 		player.change_state("RunState")
 

@@ -9,7 +9,7 @@ func enter():
 func exit():
 	pass
 
-func physics_update(delta):
+func physics_update(_delta):
 	pass
 	
 	

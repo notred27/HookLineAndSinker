@@ -1,6 +1,8 @@
 extends PlayerState
 
 func enter():
+	player.jump_count = 0
+	
 	if $"../../Mesh/AnimationPlayer":
 		$"../../Mesh/AnimationPlayer".play("Idle")
 
@@ -10,6 +12,11 @@ func attack():
 	
 	
 func physics_update(delta):
+	
+	# Jump buffer
+	if player.jump_buffer_timer > 0.0:
+		player.jump_buffer_timer = 0.0
+		player.change_state("JumpState")
 	
 	# Listen for movement
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")

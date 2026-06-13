@@ -9,7 +9,7 @@ var landed: bool = false
 	
 func launch(direction: Vector3, inherited_velocity: Vector3):
 	# IMPORTANT: don't force upward bias unless you want arc
-	#direction.y = 0
+	direction.y = 1
 
 	velocity = direction.normalized() * speed + inherited_velocity
 
@@ -27,6 +27,6 @@ func _physics_process(delta):
 		landed = true
 
 
-func _on_pickup_area_body_entered(body: Node3D) -> void:
+func _on_pickup_area_body_entered(_body: Node3D) -> void:
 	if landed:
 		queue_free()

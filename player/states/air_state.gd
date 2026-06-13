@@ -1,6 +1,9 @@
 extends PlayerState
 
 var air_control := 0.8
+@export var air_acceleration := 15.0
+@export var max_air_speed := 20.0
+
 
 func enter():
 	if $"../../Mesh/AnimationPlayer":
@@ -15,32 +18,43 @@ func physics_update(delta):
 	_check_transitions()
 
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var basis = player.get_move_basis()
 	var dir = Vector3(input_dir.x, 0, input_dir.y)
-	var cam_yaw = player.camera_pivot.global_rotation.y
-	
-	dir = dir.rotated(Vector3.UP, cam_yaw).normalized()
+	dir = basis * dir
 	player.move_dir = dir # Update movement vec for mesh rotation
 
 	# AIR CONTROL
 	if dir.length() > 0.01:
-		player.velocity.x = move_toward(
+		var horizontal_vel = Vector3(
 			player.velocity.x,
-			dir.x * player.walk_speed,
-			player.acceleration * air_control * delta
+			0,
+			player.velocity.z
 		)
 
-		player.velocity.z = move_toward(
-			player.velocity.z,
-			dir.z * player.walk_speed,
-			player.acceleration * air_control * delta
-		)
+		var speed_in_dir = horizontal_vel.dot(dir)
+
+		var accel_amount = air_acceleration * delta
+
+		if speed_in_dir < max_air_speed:
+			player.velocity += dir * accel_amount
 
 
 func _check_transitions():
 	if Input.is_action_just_pressed("jump"):
-		if player.jump_count < player.max_jumps:
+
+		# First jump with buffer
+		if player.jump_count == 0 and (player.coyote_timer > 0):
 			player.change_state("JumpState")
 			return
+			
+		elif player.jump_count >= 1 and player.jump_count < player.max_jumps:
+			player.change_state("JumpState")
+			return
+			
+		# Buffer next jump if out of jumps
+		elif player.jump_count >= player.max_jumps:
+			player.jump_buffer_timer = player.jump_buffer
+			
 
 	if Input.is_action_just_pressed("anchor"):
 		player.fire_anchor()
@@ -64,4 +78,4 @@ func _check_transitions():
 		return
 
 func exit():
-	player.jump_count = 0
+	pass
