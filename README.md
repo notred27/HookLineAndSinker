@@ -2,12 +2,9 @@
 
 A third-person 3D movement prototype I'm building in Godot 4. You play a sailor on the deck of a cargo ship, running, sliding and jumping between shipping containers, with an anchor on a rope that you can throw to tether yourself to the level.
 
-![Gameplay: running between containers, throwing the anchor and sliding](docs/gameplay.gif)
 
-| | |
-|---|---|
-| ![Running between shipping containers](docs/running.png) | ![Throwing the anchor](docs/anchor-throw.png) |
-| ![Sliding](docs/slide.png) | ![Attacking with the anchor](docs/attack.png) |
+ ![Running between shipping containers](docs/running.png)
+
 
 ## Features
 
